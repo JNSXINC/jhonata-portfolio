@@ -15,8 +15,81 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "gamelabs",
+    id: "ark-os",
     number: "01",
+    name: "ARK OS",
+    category: "Full Stack Application",
+    description:
+      "Sistema de gestão para oficinas mecânicas, desenvolvido para centralizar operações, administrar ordens de serviço, clientes, veículos, filas de atendimento e estoque em uma única plataforma.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "PostgreSQL",
+      "IndexedDB",
+      "PWA",
+    ],
+    image: "/projects/ark-os/dashboard.png",
+    gallery: [
+      { file: "dashboard.png", title: "Dashboard administrativo" },
+      { file: "filas-atendimento.png", title: "Filas de atendimento" },
+      { file: "estoque-xml.png", title: "Controle de estoque e importação" },
+      { file: "configuracoes.png", title: "Configurações e permissões" },
+      { file: "painel-mecanico.png", title: "Painel operacional do mecânico" },
+      { file: "veiculos.png", title: "Gerenciamento de veículos" },
+    ],
+    features: [
+      {
+        title: "Dashboard administrativo",
+        description:
+          "Visão geral das operações, indicadores de ordens e movimentações recentes.",
+      },
+      {
+        title: "Ordens de serviço",
+        description:
+          "Organização e acompanhamento dos serviços realizados pela oficina.",
+      },
+      {
+        title: "Gestão de clientes e veículos",
+        description:
+          "Cadastro, consulta e organização dos dados de clientes e seus veículos.",
+      },
+      {
+        title: "Filas de atendimento",
+        description: "Separação de serviços rápidos, demorados e agendamentos.",
+      },
+      {
+        title: "Controle de estoque",
+        description:
+          "Importação e exportação de tabelas de estoque em formato TXT.",
+      },
+      {
+        title: "Usuários e permissões",
+        description:
+          "Área administrativa para gerenciamento de usuários e mecânicos.",
+      },
+      {
+        title: "Painel do mecânico",
+        description:
+          "Interface operacional para consulta de estoque e acompanhamento dos serviços.",
+      },
+      {
+        title: "Persistência de dados",
+        description:
+          "Integração com Supabase e PostgreSQL, com recursos de armazenamento local.",
+      },
+    ],
+    extraTitle: "Arquitetura e desenvolvimento",
+    extraParagraphs: [
+      "Aplicação desenvolvida com React e TypeScript, organizada em módulos para separar as áreas administrativas e operacionais.",
+      "Integração com Supabase e PostgreSQL para persistência e gerenciamento de dados, além de recursos locais com IndexedDB.",
+      "Projeto desenvolvido com foco em modularidade, organização das regras de negócio e experiência de uso em diferentes dispositivos.",
+    ],
+  },
+  {
+    id: "gamelabs",
+    number: "02",
     name: "GameLabs",
     category: "Desktop Application",
     description:
@@ -69,7 +142,7 @@ export const projects: Project[] = [
   },
   {
     id: "azevedo-calcados",
-    number: "02",
+    number: "03",
     name: "Azevedo Calçados",
     category: "E-commerce & Admin",
     description:
@@ -119,7 +192,7 @@ export const projects: Project[] = [
   },
   {
     id: "mazinho-oliver",
-    number: "03",
+    number: "04",
     name: "Mazinho Oliver",
     category: "Photography Portfolio",
     description:

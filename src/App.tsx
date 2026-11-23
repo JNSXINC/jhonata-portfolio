@@ -1,5 +1,17 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, Menu, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Menu,
+  X,
+  Code2,
+  FileJson,
+  FlaskConical,
+  Send,
+  Database,
+  Cloud,
+  Workflow,
+} from "lucide-react";
 import ProjectModal from "./components/ProjectModal";
 import { projects } from "./data/projects";
 import type { Project } from "./data/projects";
@@ -80,22 +92,64 @@ function LanternGlow() {
   );
 }
 
-const technologies = [
-  { name: "Java", Icon: FaJava },
-  { name: "Spring Boot", Icon: SiSpringboot },
-  { name: "TypeScript", Icon: SiTypescript },
-  { name: "JavaScript", Icon: SiJavascript },
-  { name: "React", Icon: SiReact },
-  { name: "Electron", Icon: SiElectron },
-  { name: "HTML5", Icon: SiHtml5 },
-  { name: "CSS3", Icon: SiCss },
-  { name: "Node.js", Icon: SiNodedotjs },
-  { name: "PostgreSQL", Icon: SiPostgresql },
-  { name: "Python", Icon: SiPython },
-  { name: "Git", Icon: SiGit },
-  { name: "GitHub", Icon: SiGithub },
-  { name: "Docker", Icon: SiDocker },
-  { name: "Linux", Icon: SiLinux },
+const technologyGroups = [
+  {
+    title: "Frontend Development",
+    description: "Construção de interfaces e experiências digitais.",
+    technologies: [
+      { name: "React", Icon: SiReact, status: "Utilizado" },
+      { name: "TypeScript", Icon: SiTypescript, status: "Utilizado" },
+      { name: "JavaScript", Icon: SiJavascript, status: "Utilizado" },
+      { name: "HTML5", Icon: SiHtml5, status: "Utilizado" },
+      { name: "CSS3", Icon: SiCss, status: "Utilizado" },
+    ],
+  },
+  {
+    title: "Backend Development",
+    description: "APIs, regras de negócio e aplicações servidoras.",
+    technologies: [
+      { name: "Java", Icon: FaJava, status: "Utilizado" },
+      { name: "Spring Boot", Icon: SiSpringboot, status: "Utilizado" },
+      { name: "Node.js", Icon: SiNodedotjs, status: "Utilizado" },
+      { name: "Python", Icon: SiPython, status: "Utilizado" },
+      { name: "REST API", Icon: Workflow, status: "Utilizado" },
+      { name: "Maven", Icon: Code2, status: "Próximo objetivo" },
+      { name: "Swagger / OpenAPI", Icon: FileJson, status: "Próximo objetivo" },
+    ],
+  },
+  {
+    title: "Database & Data",
+    description: "Modelagem, persistência e gerenciamento de dados.",
+    technologies: [
+      { name: "PostgreSQL", Icon: SiPostgresql, status: "Utilizado" },
+      { name: "Supabase", Icon: Database, status: "Utilizado" },
+      { name: "MySQL", Icon: Database, status: "Utilizado" },
+      { name: "Redis", Icon: Database, status: "Próximo objetivo" },
+    ],
+  },
+  {
+    title: "Testing & Quality",
+    description: "Testes automatizados e validação de aplicações.",
+    technologies: [
+      { name: "JUnit 5", Icon: FlaskConical, status: "Próximo objetivo" },
+      { name: "Mockito", Icon: FlaskConical, status: "Próximo objetivo" },
+      { name: "Postman", Icon: Send, status: "Próximo objetivo" },
+    ],
+  },
+  {
+    title: "DevOps & Infrastructure",
+    description: "Containers, automação e infraestrutura em nuvem.",
+    technologies: [
+      { name: "Git", Icon: SiGit, status: "Utilizado" },
+      { name: "GitHub", Icon: SiGithub, status: "Utilizado" },
+      { name: "Docker", Icon: SiDocker, status: "Em aprendizado" },
+      { name: "Docker Compose", Icon: SiDocker, status: "Próximo objetivo" },
+      { name: "Linux", Icon: SiLinux, status: "Utilizado" },
+      { name: "GitHub Actions", Icon: Workflow, status: "Próximo objetivo" },
+      { name: "AWS", Icon: Cloud, status: "Utilizado" },
+      { name: "Electron", Icon: SiElectron, status: "Utilizado" },
+    ],
+  },
 ];
 
 export default function App() {
@@ -162,15 +216,15 @@ export default function App() {
         <FallingLeaves />
 
         <div className="hero-content">
-          <p className="eyebrow">SOFTWARE ENGINEERING STUDENT</p>
+          <p className="eyebrow">FULL STACK DEVELOPER • BACKEND FOCUS</p>
 
           <h1>
             JHONATA<span>.DEV</span>
           </h1>
 
           <p className="hero-description">
-            Construindo aplicações, explorando tecnologias e transformando
-            ideias em software.
+            Desenvolvendo aplicações, sistemas e soluções digitais com foco em
+            arquitetura, tecnologia e engenharia de software.
           </p>
 
           <div className="hero-actions">
@@ -192,23 +246,26 @@ export default function App() {
 
       <section id="sobre" className="content-section about-section">
         <div className="section-inner reveal">
-          <p className="section-kicker">01 / A JORNADA</p>
+          <p className="section-kicker">01 / PERFIL PROFISSIONAL</p>
 
           <h2>
-            Cada grande projeto
+            Tecnologia,
             <br />
-            começa com uma ideia.
+            estratégia e construção.
           </h2>
 
           <p className="section-description">
-            Sou Jhonata Azevedo, estudante de Engenharia de Software, com foco
-            em desenvolvimento backend e interesse em criar aplicações, jogos e
-            experiências digitais.
+            Sou Jhonata Azevedo, estudante de Engenharia de Software e
+            desenvolvedor de aplicações web e desktop, com foco em
+            desenvolvimento backend e construção de sistemas full stack.
           </p>
 
           <p className="section-description">
-            Estou construindo minha trajetória por meio de estudos, projetos
-            práticos e evolução contínua.
+            Trabalho com tecnologias como React, TypeScript e Supabase,
+            desenvolvendo projetos que envolvem interfaces, gerenciamento de
+            dados, funcionalidades administrativas e regras de negócio.
+            Atualmente, também estou aprofundando meus conhecimentos em Java,
+            Spring Boot, bancos de dados e arquitetura de software.
           </p>
 
           <div className="profile-card">
@@ -220,19 +277,19 @@ export default function App() {
             />
 
             <div className="profile-details">
-              <span className="profile-label">DESENVOLVEDOR EM FORMAÇÃO</span>
+              <span className="profile-label">FULL STACK DEVELOPER</span>
 
               <h3>Jhonata Azevedo</h3>
 
               <p>
                 Engenharia de Software
                 <br />
-                Backend & Aplicações
+                Backend Development & Full Stack
               </p>
 
               <span className="profile-availability">
                 <span className="availability-dot" />
-                Aberto a oportunidades de estágio
+                Aberto a oportunidades de estágio e desenvolvimento
               </span>
             </div>
           </div>
@@ -242,11 +299,14 @@ export default function App() {
       <section id="projetos" className="content-section projects-section">
         <div className="section-inner">
           <div className="section-heading reveal">
-            <p className="section-kicker">02 / CRIAÇÕES</p>
+            <p className="section-kicker">02 / PROJETOS</p>
 
             <h2>Projetos selecionados.</h2>
 
-            <p>Ideias transformadas em experiências e aplicações.</p>
+            <p>
+              Aplicações e sistemas desenvolvidos a partir de desafios reais,
+              estudos e experiências práticas.
+            </p>
           </div>
 
           <div className="projects-grid">
@@ -295,21 +355,56 @@ export default function App() {
 
       <section id="tecnologias" className="content-section skills-section">
         <div className="section-inner reveal">
-          <p className="section-kicker">03 / FERRAMENTAS</p>
+          <p className="section-kicker">03 / STACK TECNOLÓGICA</p>
 
-          <h2>Tecnologias & aprendizado.</h2>
+          <h2>Tecnologias & ferramentas.</h2>
 
           <p className="section-description">
-            Ferramentas que utilizo ou estou estudando para desenvolver soluções
-            cada vez melhores.
+            Tecnologias utilizadas nos projetos e ferramentas que fazem parte da
+            minha evolução profissional em desenvolvimento de software.
           </p>
 
-          <div className="skills-grid">
-            {technologies.map(({ name, Icon }) => (
-              <div className="skill-item" key={name}>
-                <Icon className="technology-icon" aria-hidden="true" />
-                <strong>{name}</strong>
-              </div>
+          <div className="technology-legend">
+            <span>
+              <span className="legend-dot used" />
+              Utilizado em projetos
+            </span>
+            <span>
+              <span className="legend-dot learning" />
+              Em aprendizado
+            </span>
+          </div>
+
+          <div className="technology-groups">
+            {technologyGroups.map((group) => (
+              <article className="technology-group" key={group.title}>
+                <div className="technology-group-heading">
+                  <h3>{group.title}</h3>
+                  <p>{group.description}</p>
+                </div>
+
+                <div className="skills-grid">
+                  {group.technologies.map(({ name, Icon, status }) => (
+                    <div
+                      className={`skill-item ${
+                        status === "Utilizado"
+                          ? "skill-used"
+                          : status === "Próximo objetivo"
+                            ? "skill-planned"
+                            : "skill-learning"
+                      }`}
+                      key={name}
+                    >
+                      <Icon className="technology-icon" aria-hidden="true" />
+
+                      <div className="skill-details">
+                        <strong>{name}</strong>
+                        <span>{status}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -322,13 +417,32 @@ export default function App() {
           <h2>Idiomas.</h2>
 
           <p className="section-description">
-            Desenvolvendo minhas habilidades em inglês para ampliar minhas
+            Desenvolvendo habilidades linguísticas para ampliar minhas
             oportunidades de colaboração e atuação internacional.
           </p>
 
           <div className="languages-grid">
             <article className="language-card">
-              <span className="language-flag">🇺🇸</span>
+              <img
+                src="https://flagcdn.com/br.svg"
+                alt="Bandeira do Brasil"
+                className="language-flag-img"
+                loading="lazy"
+              />
+
+              <div>
+                <h3>Português (Brasil)</h3>
+                <p>Nativo</p>
+              </div>
+            </article>
+
+            <article className="language-card">
+              <img
+                src="https://flagcdn.com/us.svg"
+                alt="Bandeira dos Estados Unidos"
+                className="language-flag-img"
+                loading="lazy"
+              />
 
               <div>
                 <h3>Inglês</h3>
@@ -346,8 +460,8 @@ export default function App() {
           <h2>Vamos construir algo?</h2>
 
           <p className="section-description">
-            Estou aberto a oportunidades de estágio, colaboração e novos
-            desafios em desenvolvimento.
+            Estou aberto a oportunidades de estágio, desenvolvimento de
+            software, colaborações e novos desafios profissionais.
           </p>
 
           <div className="contact-links">
@@ -366,9 +480,10 @@ export default function App() {
             >
               LinkedIn ↗
             </a>
+
             <a
               href={`https://wa.me/5521979606555?text=${encodeURIComponent(
-                "Olá, Jhonata! Tudo bem? 👋 Conheci seu portfólio e gostaria de saber mais sobre seus serviços de desenvolvimento. Podemos conversar sobre um projeto?",
+                "Olá, Jhonata! Tudo bem? Conheci seu portfólio e gostaria de conversar sobre desenvolvimento de software.",
               )}`}
               target="_blank"
               rel="noopener noreferrer"

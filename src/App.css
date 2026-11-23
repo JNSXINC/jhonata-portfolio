@@ -1337,15 +1337,6 @@ footer > span {
     grid-template-columns: 1fr;
   }
 }
-.languages-grid {
-  grid-template-columns: minmax(0, 420px);
-}
-
-@media (max-width: 700px) {
-  .languages-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* AJUSTES FINAIS DE RESPONSIVIDADE */
 
@@ -1474,5 +1465,362 @@ img {
 @media (max-width: 700px) {
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* ==========================================
+   NOVA SEÇÃO PROFISSIONAL DE TECNOLOGIAS
+========================================== */
+
+.technology-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 32px 0 42px;
+}
+
+.technology-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #aeb8c5;
+  font-size: 13px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.used {
+  background: #70d69a;
+  box-shadow: 0 0 10px rgba(112, 214, 154, 0.45);
+}
+
+.legend-dot.learning {
+  background: #e5b24d;
+  box-shadow: 0 0 10px rgba(229, 178, 77, 0.4);
+}
+
+.technology-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  margin-top: 20px;
+}
+
+.technology-group {
+  padding: 30px;
+  background: rgba(18, 31, 46, 0.72);
+  border: 1px solid rgba(229, 178, 77, 0.16);
+  border-radius: 12px;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.technology-group:hover {
+  border-color: rgba(229, 178, 77, 0.42);
+}
+
+.technology-group-heading {
+  margin-bottom: 25px;
+}
+
+.technology-group-heading h3 {
+  margin: 0 0 8px;
+  color: #f2d49a;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.technology-group-heading p {
+  margin: 0;
+  color: #95a4b6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.technology-group .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 0;
+}
+
+.technology-group .skill-item {
+  min-width: 0;
+  min-height: 88px;
+  padding: 18px;
+  background: #0d1927;
+  border: 1px solid #29394c;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.technology-group .skill-item:hover {
+  transform: translateY(-4px);
+  background: #152538;
+  border-color: #d7a94e;
+}
+
+.technology-group .technology-icon {
+  flex-shrink: 0;
+  font-size: 31px;
+  color: #e5b24d;
+}
+
+.technology-group .skill-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.technology-group .skill-details strong {
+  color: #f5f1e9;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.technology-group .skill-details span {
+  color: #9eacbd;
+  font-size: 11px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+  .technology-group .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .technology-legend {
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  .technology-groups {
+    gap: 22px;
+  }
+
+  .technology-group {
+    padding: 20px 14px;
+  }
+
+  .technology-group-heading h3 {
+    font-size: 18px;
+  }
+
+  .technology-group .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .technology-group .skill-item {
+    min-height: 76px;
+    padding: 12px 9px;
+    gap: 9px;
+  }
+
+  .technology-group .technology-icon {
+    font-size: 24px;
+  }
+
+  .technology-group .skill-details strong {
+    font-size: 12px;
+  }
+
+  .technology-group .skill-details span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .technology-group .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* STATUS DAS TECNOLOGIAS */
+
+/* Tecnologias utilizadas */
+.technology-group .skill-used .technology-icon,
+.technology-group .skill-used .skill-details span {
+  color: #70d69a;
+}
+
+/* Tecnologias em aprendizado */
+.technology-group .skill-learning .technology-icon,
+.technology-group .skill-learning .skill-details span {
+  color: #e5b24d;
+}
+
+/* Tecnologias planejadas */
+.technology-group .skill-planned .technology-icon,
+.technology-group .skill-planned .skill-details span {
+  color: #8996a8;
+}
+
+/* Destaque visual para experiência prática */
+.technology-group .skill-used {
+  border-color: rgba(112, 214, 154, 0.22);
+}
+
+.technology-group .skill-used:hover {
+  border-color: rgba(112, 214, 154, 0.65);
+}
+/* ==========================================
+   CORES DEFINITIVAS DAS TECNOLOGIAS
+========================================== */
+
+/* UTILIZADO — VERDE */
+.technology-group .skill-item.skill-used .technology-icon,
+.technology-group .skill-item.skill-used .skill-details span {
+  color: #70d69a;
+}
+
+/* EM APRENDIZADO — AMARELO */
+.technology-group .skill-item.skill-learning .technology-icon,
+.technology-group .skill-item.skill-learning .skill-details span {
+  color: #e5b24d;
+}
+
+/* PRÓXIMO OBJETIVO — AMARELO */
+.technology-group .skill-item.skill-planned .technology-icon,
+.technology-group .skill-item.skill-planned .skill-details span {
+  color: #e5b24d;
+}
+
+/* BORDAS */
+.technology-group .skill-item.skill-used {
+  border-color: rgba(112, 214, 154, 0.25);
+}
+
+.technology-group .skill-item.skill-learning,
+.technology-group .skill-item.skill-planned {
+  border-color: rgba(229, 178, 77, 0.2);
+}
+
+/* HOVER */
+.technology-group .skill-item.skill-used:hover {
+  border-color: #70d69a;
+}
+
+.technology-group .skill-item.skill-learning:hover,
+.technology-group .skill-item.skill-planned:hover {
+  border-color: #e5b24d;
+}
+/* IDIOMAS — DOIS CARDS LADO A LADO */
+
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.languages-grid .language-card {
+  min-width: 0;
+}
+
+/* TELAS PEQUENAS */
+@media (max-width: 480px) {
+  .languages-grid {
+    gap: 10px;
+  }
+
+  .languages-grid .language-card {
+    padding: 14px 10px;
+  }
+
+  .languages-grid .language-card h3 {
+    font-size: 13px;
+  }
+
+  .languages-grid .language-card p {
+    font-size: 11px;
+  }
+
+  .languages-grid .language-flag {
+    font-size: 24px;
+  }
+}
+/* BANDEIRAS DOS IDIOMAS */
+
+.language-flag-img {
+  width: 42px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .language-flag-img {
+    width: 32px;
+    height: 23px;
+  }
+}
+
+/* Idiomas: duas colunas em desktop e mobile */
+.languages-section .languages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.languages-section .language-card {
+  min-width: 0;
+}
+
+.languages-section .language-card > div {
+  min-width: 0;
+}
+
+.languages-section .language-flag-img {
+  display: block;
+  width: 42px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .languages-section .languages-grid {
+    gap: 10px;
+  }
+
+  .languages-section .language-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 10px;
+  }
+
+  .languages-section .language-card h3 {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .languages-section .language-card p {
+    font-size: 11px;
+  }
+
+  .languages-section .language-flag-img {
+    width: 32px;
+    height: 23px;
   }
 }
