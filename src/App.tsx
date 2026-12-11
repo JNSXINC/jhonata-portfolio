@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+  Download,
   ArrowDown,
   ArrowRight,
   Menu,
@@ -7,33 +8,60 @@ import {
   Code2,
   FileJson,
   FlaskConical,
-  Send,
   Database,
   Cloud,
   Workflow,
 } from "lucide-react";
 import ProjectModal from "./components/ProjectModal";
 import { projects } from "./data/projects";
+import { englishProjects } from "./data/projects.en";
 import type { Project } from "./data/projects";
 
 import {
-  SiReact,
-  SiTypescript,
-  SiJavascript,
-  SiSpringboot,
-  SiPostgresql,
-  SiPython,
-  SiNodedotjs,
+  SiApachemaven,
+  SiClaude,
+  SiCloudflare,
+  SiCss,
   SiDocker,
+  SiElectron,
+  SiExpress,
+  SiFastapi,
   SiGit,
   SiGithub,
+  SiGithubactions,
+  SiGo,
   SiHtml5,
-  SiCss,
-  SiElectron,
+  SiJavascript,
+  SiJunit5,
   SiLinux,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOllama,
+  SiPostgresql,
+  SiPostman,
+  SiPrisma,
+  SiPwa,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiRust,
+  SiSpringboot,
+  SiSupabase,
+  SiSwagger,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVite,
 } from "react-icons/si";
 
 import { FaJava } from "react-icons/fa";
+import {
+  translations,
+  technologyDescriptions,
+  getInitialLanguage,
+} from "./data/i18n";
+import type { Language } from "./data/i18n";
 import "./App.css";
 
 const fallingLeaves = Array.from({ length: 14 }, (_, i) => ({
@@ -94,65 +122,129 @@ function LanternGlow() {
 
 const technologyGroups = [
   {
-    title: "Frontend Development",
-    description: "Construção de interfaces e experiências digitais.",
+    title: "Programming Languages",
+    description: "Linguagens de programação.",
     technologies: [
-      { name: "React", Icon: SiReact, status: "Utilizado" },
-      { name: "TypeScript", Icon: SiTypescript, status: "Utilizado" },
-      { name: "JavaScript", Icon: SiJavascript, status: "Utilizado" },
-      { name: "HTML5", Icon: SiHtml5, status: "Utilizado" },
-      { name: "CSS3", Icon: SiCss, status: "Utilizado" },
+      { name: "JavaScript", Icon: SiJavascript },
+      { name: "TypeScript", Icon: SiTypescript },
+      { name: "Python", Icon: SiPython },
+      { name: "Java", Icon: FaJava },
+      { name: "Rust", Icon: SiRust },
+      { name: "Go", Icon: SiGo },
+      { name: "SQL", Icon: Database },
+    ],
+  },
+  {
+    title: "Frontend Development",
+    description: "Interfaces e aplicações web.",
+    technologies: [
+      { name: "React", Icon: SiReact },
+      { name: "Next.js", Icon: SiNextdotjs },
+      { name: "HTML5", Icon: SiHtml5 },
+      { name: "CSS3", Icon: SiCss },
+      { name: "Tailwind CSS", Icon: SiTailwindcss },
+      { name: "Vite", Icon: SiVite },
     ],
   },
   {
     title: "Backend Development",
-    description: "APIs, regras de negócio e aplicações servidoras.",
+    description: "APIs, serviços e regras de negócio.",
     technologies: [
-      { name: "Java", Icon: FaJava, status: "Utilizado" },
-      { name: "Spring Boot", Icon: SiSpringboot, status: "Utilizado" },
-      { name: "Node.js", Icon: SiNodedotjs, status: "Utilizado" },
-      { name: "Python", Icon: SiPython, status: "Utilizado" },
-      { name: "REST API", Icon: Workflow, status: "Utilizado" },
-      { name: "Maven", Icon: Code2, status: "Próximo objetivo" },
-      { name: "Swagger / OpenAPI", Icon: FileJson, status: "Próximo objetivo" },
+      { name: "Node.js", Icon: SiNodedotjs },
+      { name: "Spring Boot", Icon: SiSpringboot },
+      { name: "Express.js", Icon: SiExpress },
+      { name: "FastAPI", Icon: SiFastapi },
+      { name: "REST API", Icon: Workflow },
+      { name: "WebSockets", Icon: Workflow },
+      { name: "Maven", Icon: SiApachemaven },
     ],
   },
   {
     title: "Database & Data",
-    description: "Modelagem, persistência e gerenciamento de dados.",
+    description: "Persistência e gerenciamento de dados.",
     technologies: [
-      { name: "PostgreSQL", Icon: SiPostgresql, status: "Utilizado" },
-      { name: "Supabase", Icon: Database, status: "Utilizado" },
-      { name: "MySQL", Icon: Database, status: "Utilizado" },
-      { name: "Redis", Icon: Database, status: "Próximo objetivo" },
+      { name: "PostgreSQL", Icon: SiPostgresql },
+      { name: "Supabase", Icon: SiSupabase },
+      { name: "MySQL", Icon: SiMysql },
+      { name: "Redis", Icon: SiRedis },
+      { name: "Prisma ORM", Icon: SiPrisma },
+      { name: "IndexedDB", Icon: Database },
+    ],
+  },
+  {
+    title: "AI & Automation",
+    description: "Inteligência artificial aplicada ao software e à automação.",
+    technologies: [
+      { name: "OpenAI / GPT", Icon: Code2 },
+      { name: "Anthropic / Claude", Icon: SiClaude },
+      { name: "Ollama", Icon: SiOllama },
+      { name: "LLM Integration", Icon: Workflow },
+      { name: "Prompt Engineering", Icon: FileJson },
+      { name: "Context Engineering", Icon: FileJson },
+      { name: "AI-Assisted Development", Icon: Code2 },
+      { name: "AI Application Development", Icon: Code2 },
+      { name: "Workflow Automation", Icon: Workflow },
     ],
   },
   {
     title: "Testing & Quality",
-    description: "Testes automatizados e validação de aplicações.",
+    description: "Testes, documentação e validação de aplicações.",
     technologies: [
-      { name: "JUnit 5", Icon: FlaskConical, status: "Próximo objetivo" },
-      { name: "Mockito", Icon: FlaskConical, status: "Próximo objetivo" },
-      { name: "Postman", Icon: Send, status: "Próximo objetivo" },
+      { name: "JUnit 5", Icon: SiJunit5 },
+      { name: "Mockito", Icon: FlaskConical },
+      { name: "Postman", Icon: SiPostman },
+      { name: "Swagger / OpenAPI", Icon: SiSwagger },
     ],
   },
   {
-    title: "DevOps & Infrastructure",
-    description: "Containers, automação e infraestrutura em nuvem.",
+    title: "Cloud & DevOps",
+    description: "Versionamento, infraestrutura e publicação de aplicações.",
     technologies: [
-      { name: "Git", Icon: SiGit, status: "Utilizado" },
-      { name: "GitHub", Icon: SiGithub, status: "Utilizado" },
-      { name: "Docker", Icon: SiDocker, status: "Em aprendizado" },
-      { name: "Docker Compose", Icon: SiDocker, status: "Próximo objetivo" },
-      { name: "Linux", Icon: SiLinux, status: "Utilizado" },
-      { name: "GitHub Actions", Icon: Workflow, status: "Próximo objetivo" },
-      { name: "AWS", Icon: Cloud, status: "Utilizado" },
-      { name: "Electron", Icon: SiElectron, status: "Utilizado" },
+      { name: "Git", Icon: SiGit },
+      { name: "GitHub", Icon: SiGithub },
+      { name: "Docker", Icon: SiDocker },
+      { name: "Docker Compose", Icon: SiDocker },
+      { name: "Linux", Icon: SiLinux },
+      { name: "GitHub Actions", Icon: SiGithubactions },
+      { name: "AWS", Icon: Cloud },
+      { name: "Cloudflare", Icon: SiCloudflare },
+      { name: "Vercel", Icon: SiVercel },
+      { name: "CI/CD", Icon: Workflow },
+    ],
+  },
+  {
+    title: "Desktop & Mobile",
+    description: "Aplicações desktop e experiências multiplataforma.",
+    technologies: [
+      { name: "Electron", Icon: SiElectron },
+      { name: "PWA", Icon: SiPwa },
     ],
   },
 ];
 
 export default function App() {
+  const [language, setLanguage] =
+    useState<Language>(getInitialLanguage);
+
+  const t = translations[language];
+
+  const cvPath = language === "en"
+    ? "/cv/Jhonata-Azevedo-CV-EN.pdf"
+    : "/cv/Jhonata-Azevedo-CV-PT.pdf";
+
+  const visibleProjects =
+    language === "en" ? englishProjects : projects;
+
+  useEffect(() => {
+    document.documentElement.lang =
+      language === "pt" ? "pt-BR" : "en";
+
+    try {
+      localStorage.setItem("jdev-language", language);
+    } catch {
+      // Language switching remains available.
+    }
+  }, [language]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -187,7 +279,7 @@ export default function App() {
         <button
           type="button"
           className="menu-toggle"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
@@ -196,18 +288,39 @@ export default function App() {
 
         <nav className={menuOpen ? "nav open" : "nav"}>
           {[
-            ["Início", "#home"],
-            ["Sobre", "#sobre"],
-            ["Projetos", "#projetos"],
-            ["Tecnologias", "#tecnologias"],
-            ["Idiomas", "#idiomas"],
-            ["Contato", "#contato"],
+            [t.navHome, "#home"],
+            [t.navAbout, "#sobre"],
+            [t.navProjects, "#projetos"],
+            [t.navTech, "#tecnologias"],
+            [t.navLanguages, "#idiomas"],
+            [t.navContact, "#contato"],
           ].map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>
               {label}
             </a>
           ))}
         </nav>
+
+        <div
+          className="language-switch"
+          role="group"
+          aria-label={t.languageSelector}
+        >
+          {(["pt", "en"] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={language === item}
+              className={language === item ? "active" : ""}
+              onClick={() => {
+                setLanguage(item);
+                setMenuOpen(false);
+              }}
+            >
+              {item.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </header>
 
       <section id="home" className="hero">
@@ -216,62 +329,56 @@ export default function App() {
         <FallingLeaves />
 
         <div className="hero-content">
-          <p className="eyebrow">FULL STACK DEVELOPER • BACKEND FOCUS</p>
+          <p className="eyebrow">FULL STACK DEVELOPER &bull; AI &amp; AUTOMATION</p>
 
           <h1>
             JHONATA<span>.DEV</span>
           </h1>
 
-          <p className="hero-description">
-            Desenvolvendo aplicações, sistemas e soluções digitais com foco em
-            arquitetura, tecnologia e engenharia de software.
-          </p>
+          <p className="hero-description">{t.heroDescription}</p>
 
           <div className="hero-actions">
             <a href="#projetos" className="button primary">
-              Ver Projetos <ArrowRight size={18} />
+              {t.viewProjects} <ArrowRight size={18} />
             </a>
 
             <a href="#sobre" className="button secondary">
-              Sobre Mim
+              {t.aboutMe}
+            </a>
+
+            <a
+              href={cvPath}
+              download
+              className="button cv-button"
+            >
+              <Download size={18} aria-hidden="true" />
+              {t.downloadCv}
             </a>
           </div>
         </div>
 
         <a href="#sobre" className="scroll-indicator">
-          <span>EXPLORE</span>
+          <span>{t.explore}</span>
           <ArrowDown size={23} />
         </a>
       </section>
 
       <section id="sobre" className="content-section about-section">
         <div className="section-inner reveal">
-          <p className="section-kicker">01 / PERFIL PROFISSIONAL</p>
+          <p className="section-kicker">{t.profileKicker}</p>
 
-          <h2>
-            Tecnologia,
-            <br />
-            estratégia e construção.
-          </h2>
+          <h2>{t.aboutTitle}</h2>
 
-          <p className="section-description">
-            Sou Jhonata Azevedo, estudante de Engenharia de Software e
-            desenvolvedor de aplicações web e desktop, com foco em
-            desenvolvimento backend e construção de sistemas full stack.
-          </p>
+          <p className="section-description">{t.aboutOne}</p>
 
-          <p className="section-description">
-            Trabalho com tecnologias como React, TypeScript e Supabase,
-            desenvolvendo projetos que envolvem interfaces, gerenciamento de
-            dados, funcionalidades administrativas e regras de negócio.
-            Atualmente, também estou aprofundando meus conhecimentos em Java,
-            Spring Boot, bancos de dados e arquitetura de software.
-          </p>
+          <p className="section-description">{t.aboutTwo}</p>
+
+          <p className="section-description">{t.aboutThree}</p>
 
           <div className="profile-card">
             <img
-              src="/images/profile.png"
-              alt="Retrato de Jhonata Azevedo"
+              src="/images/profile.webp"
+              alt={t.profilePhoto}
               className="profile-photo"
               loading="lazy"
             />
@@ -282,14 +389,13 @@ export default function App() {
               <h3>Jhonata Azevedo</h3>
 
               <p>
-                Engenharia de Software
-                <br />
-                Backend Development & Full Stack
+                {t.education}<br />
+                AI &amp; Automation
               </p>
 
               <span className="profile-availability">
                 <span className="availability-dot" />
-                Aberto a oportunidades de estágio e desenvolvimento
+                {t.availability}
               </span>
             </div>
           </div>
@@ -299,29 +405,26 @@ export default function App() {
       <section id="projetos" className="content-section projects-section">
         <div className="section-inner">
           <div className="section-heading reveal">
-            <p className="section-kicker">02 / PROJETOS</p>
+            <p className="section-kicker">{t.projectsKicker}</p>
 
-            <h2>Projetos selecionados.</h2>
+            <h2>{t.projectsTitle}</h2>
 
-            <p>
-              Aplicações e sistemas desenvolvidos a partir de desafios reais,
-              estudos e experiências práticas.
-            </p>
+            <p>{t.projectsDescription}</p>
           </div>
 
           <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card reveal" key={project.number}>
+            {visibleProjects.map((project) => (
+              <article className="project-card reveal" key={project.id} data-project={project.id}>
                 <button
                   type="button"
                   className="project-open"
-                  aria-label={`Ver detalhes do projeto ${project.name}`}
+                  aria-label={`${t.projectOpen} ${project.name}`}
                   onClick={() => setSelectedProject(project)}
                 >
                   <div className="project-art">
                     <img
                       src={project.image}
-                      alt={`Interface do projeto ${project.name}`}
+                      alt={`${t.projectImage} ${project.name}`}
                       className="project-image"
                       loading="lazy"
                     />
@@ -333,6 +436,13 @@ export default function App() {
 
                     <h3>{project.name}</h3>
 
+                    {project.id === "ark-os" && (
+                      <span className="project-production">
+                        <span className="availability-dot" />
+                        {t.production}
+                      </span>
+                    )}
+
                     <p>{project.description}</p>
 
                     <div className="tags">
@@ -343,7 +453,7 @@ export default function App() {
                   </div>
 
                   <span className="project-open-hint">
-                    Ver detalhes e imagens
+                    {t.projectDetails}
                     <ArrowRight size={16} />
                   </span>
                 </button>
@@ -355,51 +465,34 @@ export default function App() {
 
       <section id="tecnologias" className="content-section skills-section">
         <div className="section-inner reveal">
-          <p className="section-kicker">03 / STACK TECNOLÓGICA</p>
+          <p className="section-kicker">{t.techKicker}</p>
 
-          <h2>Tecnologias & ferramentas.</h2>
+          <h2>{t.techTitle}</h2>
 
-          <p className="section-description">
-            Tecnologias utilizadas nos projetos e ferramentas que fazem parte da
-            minha evolução profissional em desenvolvimento de software.
-          </p>
-
-          <div className="technology-legend">
-            <span>
-              <span className="legend-dot used" />
-              Utilizado em projetos
-            </span>
-            <span>
-              <span className="legend-dot learning" />
-              Em aprendizado
-            </span>
-          </div>
+          <p className="section-description">{t.techDescription}</p>
 
           <div className="technology-groups">
             {technologyGroups.map((group) => (
               <article className="technology-group" key={group.title}>
                 <div className="technology-group-heading">
                   <h3>{group.title}</h3>
-                  <p>{group.description}</p>
+                  <p>
+  {language === "en"
+    ? technologyDescriptions[group.title] ?? group.description
+    : group.description}
+</p>
                 </div>
 
                 <div className="skills-grid">
-                  {group.technologies.map(({ name, Icon, status }) => (
+                  {group.technologies.map(({ name, Icon }) => (
                     <div
-                      className={`skill-item ${
-                        status === "Utilizado"
-                          ? "skill-used"
-                          : status === "Próximo objetivo"
-                            ? "skill-planned"
-                            : "skill-learning"
-                      }`}
+                      className="skill-item"
                       key={name}
                     >
                       <Icon className="technology-icon" aria-hidden="true" />
 
                       <div className="skill-details">
                         <strong>{name}</strong>
-                        <span>{status}</span>
                       </div>
                     </div>
                   ))}
@@ -412,41 +505,32 @@ export default function App() {
 
       <section id="idiomas" className="content-section languages-section">
         <div className="section-inner reveal">
-          <p className="section-kicker">04 / COMUNICAÇÃO GLOBAL</p>
+          <p className="section-kicker">{t.languagesKicker}</p>
 
-          <h2>Idiomas.</h2>
-
-          <p className="section-description">
-            Desenvolvendo habilidades linguísticas para ampliar minhas
-            oportunidades de colaboração e atuação internacional.
-          </p>
+          <h2>{t.languagesTitle}</h2>
 
           <div className="languages-grid">
             <article className="language-card">
-              <img
-                src="https://flagcdn.com/br.svg"
-                alt="Bandeira do Brasil"
-                className="language-flag-img"
-                loading="lazy"
-              />
-
+              <img className="language-flag" src="/flags/br.svg" alt="" width="36" height="24" />
               <div>
-                <h3>Português (Brasil)</h3>
-                <p>Nativo</p>
+                <h3>{t.portuguese}</h3>
+                <p>{t.native}</p>
               </div>
             </article>
 
             <article className="language-card">
-              <img
-                src="https://flagcdn.com/us.svg"
-                alt="Bandeira dos Estados Unidos"
-                className="language-flag-img"
-                loading="lazy"
-              />
-
+              <img className="language-flag" src="/flags/us.svg" alt="" width="36" height="24" />
               <div>
-                <h3>Inglês</h3>
-                <p>Básico • Em desenvolvimento</p>
+                <h3>{t.english}</h3>
+                <p>{t.basic}</p>
+              </div>
+            </article>
+
+            <article className="language-card">
+              <img className="language-flag" src="/flags/jp.svg" alt="" width="36" height="24" />
+              <div>
+                <h3>{t.japanese}</h3>
+                <p>{t.beginner}</p>
               </div>
             </article>
           </div>
@@ -455,16 +539,27 @@ export default function App() {
 
       <section id="contato" className="content-section contact-section">
         <div className="section-inner reveal">
-          <p className="section-kicker">05 / PRÓXIMO CAPÍTULO</p>
+          <p className="section-kicker">{t.contactKicker}</p>
 
-          <h2>Vamos construir algo?</h2>
+          <h2>{t.contactTitle}</h2>
 
-          <p className="section-description">
-            Estou aberto a oportunidades de estágio, desenvolvimento de
-            software, colaborações e novos desafios profissionais.
-          </p>
+          <p className="section-description">{t.contactDescription}</p>
+
+          <div className="contact-cv">
+            <a
+              href={cvPath}
+              download
+              className="button primary"
+            >
+              <Download size={18} aria-hidden="true" />
+              {t.downloadCv}
+            </a>
+          </div>
 
           <div className="contact-links">
+            <a href="mailto:jnsxinc@gmail.com">
+              {t.email} ↗
+            </a>
             <a
               href="https://github.com/JNSXINC"
               target="_blank"
@@ -483,7 +578,7 @@ export default function App() {
 
             <a
               href={`https://wa.me/5521979606555?text=${encodeURIComponent(
-                "Olá, Jhonata! Tudo bem? Conheci seu portfólio e gostaria de conversar sobre desenvolvimento de software.",
+                t.whatsapp,
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -495,14 +590,20 @@ export default function App() {
       </section>
 
       <ProjectModal
-        project={selectedProject}
+        key={selectedProject?.id ?? "closed"}
+        project={
+          visibleProjects.find(
+            (project) => project.id === selectedProject?.id
+          ) ?? null
+        }
+        language={language}
         onClose={() => setSelectedProject(null)}
       />
 
       <footer>
         <span>JHONATA.DEV</span>
-        <p>Feito com React, TypeScript e dedicação.</p>
-        <a href="#home">Voltar ao início ↑</a>
+        <p>{t.footer}</p>
+        <a href="#home">{t.backTop} ↑</a>
       </footer>
     </main>
   );

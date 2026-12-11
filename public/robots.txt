@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jhonata-portfolio.vercel.app/sitemap.xml

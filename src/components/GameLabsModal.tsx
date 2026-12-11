@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 const gallery = [
-  { file: "biblioteca.png", title: "Biblioteca de jogos" },
+  { file: "biblioteca.webp", title: "Biblioteca de jogos" },
   { file: "emuladores.png", title: "Gerenciamento de emuladores" },
   { file: "bios.png", title: "BIOS Manager" },
   { file: "desempenho.png", title: "Desempenho e controles" },

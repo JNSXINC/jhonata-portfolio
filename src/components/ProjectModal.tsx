@@ -1,13 +1,40 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import type { Project } from "../data/projects";
+import type { Language } from "../data/i18n";
 
 type Props = {
   project: Project | null;
   onClose: () => void;
+  language: Language;
 };
 
-export default function ProjectModal({ project, onClose }: Props) {
+export default function ProjectModal({ project, onClose, language }: Props) {
+  const labels = language === "en"
+    ? {
+        project: "PROJECT",
+        close: "Close project details for",
+        missing: "Image not available:",
+        check: "Please check the gallery image.",
+        previous: "Previous image",
+        next: "Next image",
+        gallery: "Select gallery image",
+        view: "View",
+        features: "Key features",
+        website: "Visit website",
+      }
+    : {
+        project: "PROJETO",
+        close: "Fechar detalhes de",
+        missing: "Imagem não encontrada:",
+        check: "Confira o arquivo da galeria.",
+        previous: "Imagem anterior",
+        next: "Próxima imagem",
+        gallery: "Selecionar imagem da galeria",
+        view: "Ver",
+        features: "Principais funcionalidades",
+        website: "Visitar site",
+      };
   const [index, setIndex] = useState(0);
   const [failedImages, setFailedImages] = useState<string[]>([]);
 
@@ -20,10 +47,7 @@ export default function ProjectModal({ project, onClose }: Props) {
     onCloseRef.current = onClose;
   }, [onClose]);
 
-  useEffect(() => {
-    setIndex(0);
-    setFailedImages([]);
-  }, [project?.id]);
+
 
   useEffect(() => {
     if (!project) return;
@@ -93,7 +117,7 @@ export default function ProjectModal({ project, onClose }: Props) {
         previousFocus.focus();
       }
     };
-  }, [project?.id, galleryLength]);
+  }, [project, galleryLength]);
 
   if (!project) return null;
 
@@ -125,7 +149,7 @@ export default function ProjectModal({ project, onClose }: Props) {
         <div className="gl-modal-header">
           <div>
             <span className="gl-eyebrow">
-              PROJETO {project.number} / {project.category.toUpperCase()}
+              {labels.project} {project.number} / {project.category.toUpperCase()}
             </span>
             <h2 id="project-modal-title">{project.name}</h2>
           </div>
@@ -135,7 +159,7 @@ export default function ProjectModal({ project, onClose }: Props) {
             type="button"
             className="gl-close"
             onClick={onClose}
-            aria-label={`Fechar detalhes de ${project.name}`}
+            aria-label={`${labels.close} ${project.name}`}
           >
             <X size={23} />
           </button>
@@ -145,10 +169,9 @@ export default function ProjectModal({ project, onClose }: Props) {
           <div className="gl-gallery">
             <div className="gl-image-frame">
               {failedImages.includes(current.file) ? (
-                <div className="gl-missing-image">
-                  Imagem não encontrada:
+                <div className="gl-missing-image">{labels.missing}
                   <code>{current.file}</code>
-                  <small>Confira o arquivo da galeria.</small>
+                  <small>{labels.check}</small>
                 </div>
               ) : (
                 <img
@@ -177,14 +200,14 @@ export default function ProjectModal({ project, onClose }: Props) {
                 <button
                   type="button"
                   onClick={previous}
-                  aria-label="Imagem anterior"
+                  aria-label={labels.previous}
                 >
                   <ArrowLeft size={19} />
                 </button>
                 <button
                   type="button"
                   onClick={next}
-                  aria-label="Próxima imagem"
+                  aria-label={labels.next}
                 >
                   <ArrowRight size={19} />
                 </button>
@@ -193,7 +216,7 @@ export default function ProjectModal({ project, onClose }: Props) {
 
             <div
               className="gl-thumbnails"
-              aria-label="Selecionar imagem da galeria"
+              aria-label={labels.gallery}
             >
               {gallery.map((item, i) => (
                 <button
@@ -201,7 +224,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                   key={item.file}
                   onClick={() => setIndex(i)}
                   className={index === i ? "active" : ""}
-                  aria-label={`Ver ${item.title}`}
+                  aria-label={`${labels.view} ${item.title}`}
                   aria-pressed={index === i}
                 >
                   <img
@@ -221,7 +244,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           <div className="gl-description">
             <p className="gl-intro">{project.description}</p>
 
-            <h3>Principais funcionalidades</h3>
+            <h3>{labels.features}</h3>
 
             <ul>
               {project.features.map((feature) => (
@@ -254,7 +277,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                 className="button primary"
                 style={{ marginTop: 24, display: "inline-flex" }}
               >
-                Visitar site <ExternalLink size={17} />
+                {labels.website} <ExternalLink size={17} />
               </a>
             )}
           </div>

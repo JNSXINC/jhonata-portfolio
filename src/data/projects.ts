@@ -35,8 +35,8 @@ export const projects: Project[] = [
       { file: "dashboard.png", title: "Dashboard administrativo" },
       { file: "filas-atendimento.png", title: "Filas de atendimento" },
       { file: "estoque-xml.png", title: "Controle de estoque e importação" },
-      { file: "configuracoes.png", title: "Configurações e permissões" },
-      { file: "painel-mecanico.png", title: "Painel operacional do mecânico" },
+      { file: "configuracoes.webp", title: "Configurações e permissões" },
+      { file: "painel-mecanico.webp", title: "Painel operacional do mecânico" },
       { file: "veiculos.png", title: "Gerenciamento de veículos" },
     ],
     features: [
@@ -88,16 +88,213 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "gamelabs",
+    id: "ark-commerce",
     number: "02",
+    name: "ARK Commerce",
+    category: "Full Stack & Payment Integration",
+    description:
+      "Plataforma de comercialização de produtos digitais com painel administrativo, páginas de vendas, checkout e integração de pagamentos via Pix e cartão.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Deno",
+      "Mercado Pago",
+      "IndexedDB",
+    ],
+    image: "/projects/ark-commerce/preview.webp",
+    gallery: [
+      { file: "dashboard.webp", title: "Dashboard administrativo" },
+      { file: "paginas.webp", title: "Páginas de vendas" },
+      { file: "produtos.webp", title: "Gestão de produtos" },
+      { file: "checkout.webp", title: "Gerenciamento de checkout" },
+      { file: "clientes.webp", title: "Gestão de clientes" },
+      { file: "vendas.webp", title: "Vendas e pedidos" },
+      { file: "ofertas.webp", title: "Ofertas e indicadores" },
+      { file: "financeiro.webp", title: "Gestão financeira" },
+      { file: "integracoes.webp", title: "Integrações financeiras" },
+      { file: "provedores.webp", title: "Provedores de pagamento" },
+      { file: "configuracoes.webp", title: "Configurações e notificações" },
+    ],
+    features: [
+      {
+        title: "Gestão comercial",
+        description:
+          "Gerenciamento de produtos, clientes, ofertas, pedidos e indicadores de vendas.",
+      },
+      {
+        title: "Checkout público",
+        description:
+          "Integração com Mercado Pago para processamento de pagamentos via Pix e cartão.",
+      },
+      {
+        title: "Webhooks e conciliação",
+        description:
+          "Processamento de eventos financeiros e atualização dos estados de pagamento.",
+      },
+      {
+        title: "Reembolsos",
+        description:
+          "Rotinas para processamento de reembolsos e ajustes financeiros.",
+      },
+      {
+        title: "Biblioteca digital",
+        description:
+          "Área do comprador para acesso aos produtos adquiridos.",
+      },
+      {
+        title: "Editor de páginas",
+        description:
+          "Criação e configuração de páginas de vendas e checkout.",
+      },
+    ],
+    extraTitle: "Arquitetura",
+    extraParagraphs: [
+      "Frontend modular desenvolvido com React e TypeScript, integrado ao Supabase.",
+      "Operações de pagamento, webhooks e conciliação implementados por meio de Edge Functions.",
+      "O projeto inclui rotinas de validação financeira e testes automatizados.",
+    ],
+  },
+  {
+    id: "ark-translate",
+    number: "03",
+    name: "ARK Translate",
+    category: "Artificial Intelligence & Browser Extension",
+    description:
+      "Extensão de navegador para tradução, interpretação contextual e aprendizado de idiomas, com integração de modelos de inteligência artificial executados localmente.",
+    stack: [
+      "JavaScript",
+      "Python",
+      "SQLite",
+      "Ollama",
+      "LLMs",
+      "Chrome Manifest V3",
+      "REST API",
+    ],
+    image: "/projects/ark-translate/preview.webp",
+    gallery: [
+      { file: "voz-neural.webp", title: "Configuração do motor neural ARK Voice" },
+      { file: "velocidade.webp", title: "Controle de velocidade e pronúncia" },
+      { file: "minimizado.webp", title: "Modo flutuante minimizado" },
+      { file: "youtube.webp", title: "Tradução integrada ao YouTube" },
+      { file: "compreensao.webp", title: "Compreensão contextual e dicionário" },
+    ],
+    features: [
+      {
+        title: "Tradução flutuante",
+        description:
+          "Painel móvel integrado ao navegador, com seleção e detecção de idiomas.",
+      },
+      {
+        title: "Inteligência artificial local",
+        description:
+          "Integração com Ollama para interpretação contextual de palavras e frases.",
+      },
+      {
+        title: "Dicionário linguístico",
+        description:
+          "Base SQLite com aproximadamente 1,7 milhão de registros lexicais importados.",
+      },
+      {
+        title: "Serviços em Python",
+        description:
+          "APIs locais para consultas linguísticas e processamento de voz.",
+      },
+      {
+        title: "Pronúncia e reconhecimento de voz",
+        description:
+          "Recursos de áudio, reprodução em diferentes velocidades e entrada por voz.",
+      },
+      {
+        title: "Cache e persistência",
+        description:
+          "Reutilização de respostas contextuais e armazenamento das preferências do usuário.",
+      },
+    ],
+    extraTitle: "Arquitetura e privacidade",
+    extraParagraphs: [
+      "Extensão baseada no Chrome Manifest V3, integrada a serviços locais em Python e Ollama.",
+      "Consultas parametrizadas em SQLite e restrições de origem nos serviços locais.",
+      "O processamento contextual local reduz a dependência de APIs externas de inteligência artificial.",
+      "Versão 1.1.0.",
+    ],
+  },
+  {
+    id: "ark-draw",
+    number: "04",
+    name: "ARK Draw",
+    category: "Backend Engineering & Automation",
+    description:
+      "Plataforma para organização de sorteios promocionais no Instagram, com processamento de participantes, motor de sorteio e registros de auditoria.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Cloudflare Workers",
+      "Web Workers",
+      "Vitest",
+      "Tailwind CSS",
+      "Zod",
+    ],
+    image: "/projects/ark-draw/preview.webp",
+    gallery: [
+      { file: "dashboard.webp", title: "Dashboard principal" },
+      { file: "novo-sorteio.webp", title: "Criação de sorteio" },
+      { file: "historico.webp", title: "Histórico de sorteios" },
+      { file: "perfil.webp", title: "Perfil e organizações" },
+    ],
+    features: [
+      {
+        title: "Motor de sorteio",
+        description:
+          "Seleção de participantes com mecanismos de aleatoriedade criptográfica.",
+      },
+      {
+        title: "Processamento assíncrono",
+        description:
+          "Utilização de Web Workers e filas para processamento de operações em segundo plano.",
+      },
+      {
+        title: "Coleta de comentários",
+        description:
+          "Extensão de navegador para importação de participantes.",
+      },
+      {
+        title: "Integridade de dados",
+        description:
+          "Verificação por hash dos registros utilizados na execução dos sorteios.",
+      },
+      {
+        title: "Proteção de APIs",
+        description:
+          "Middleware de autenticação, limitação de requisições e escopo de acesso.",
+      },
+      {
+        title: "Testes automatizados",
+        description:
+          "Testes do motor de sorteio, processamento de filas, integridade e desempenho.",
+      },
+    ],
+    extraTitle: "Arquitetura",
+    extraParagraphs: [
+      "Aplicação React e TypeScript integrada ao Supabase e a serviços executados em Cloudflare Workers.",
+      "Separação entre regras de sorteio, processamento de participantes, filas e persistência de dados.",
+      "Motor acompanhado por testes automatizados e benchmarks de desempenho.",
+    ],
+  },
+  {
+    id: "gamelabs",
+    number: "05",
     name: "GameLabs",
     category: "Desktop Application",
     description:
       "Launcher de jogos para PC com integração a emuladores, suporte a controles, biblioteca centralizada e sistema de licenciamento.",
     stack: ["React", "TypeScript", "Electron"],
-    image: "/images/Gamelabs.png",
+    image: "/images/Gamelabs.webp",
     gallery: [
-      { file: "biblioteca.png", title: "Biblioteca de jogos" },
+      { file: "biblioteca.webp", title: "Biblioteca de jogos" },
       { file: "emuladores.png", title: "Gerenciamento de emuladores" },
       { file: "bios.png", title: "BIOS Manager" },
       { file: "desempenho.png", title: "Desempenho e controles" },
@@ -142,19 +339,19 @@ export const projects: Project[] = [
   },
   {
     id: "azevedo-calcados",
-    number: "03",
+    number: "06",
     name: "Azevedo Calçados",
     category: "E-commerce & Admin",
     description:
       "Loja virtual de calçados com catálogo interativo, filtros, carrinho de compras, pedidos via WhatsApp e painel administrativo.",
     stack: ["React", "TypeScript", "Supabase"],
-    image: "/projects/azevedo-calcados/home.png",
+    image: "/projects/azevedo-calcados/home.webp",
     website: "https://674a3d61.azevedo-calcados.pages.dev/",
     gallery: [
-      { file: "home.png", title: "Página inicial" },
-      { file: "destaques.png", title: "Produtos em destaque" },
-      { file: "catalogo.png", title: "Catálogo e filtros" },
-      { file: "produto.png", title: "Detalhes do produto" },
+      { file: "home.webp", title: "Página inicial" },
+      { file: "destaques.webp", title: "Produtos em destaque" },
+      { file: "catalogo.webp", title: "Catálogo e filtros" },
+      { file: "produto.webp", title: "Detalhes do produto" },
       { file: "carrinho.png", title: "Carrinho de compras" },
       { file: "checkout.png", title: "Finalização de pedido" },
       { file: "admin-dashboard.png", title: "Dashboard administrativo" },
@@ -192,19 +389,19 @@ export const projects: Project[] = [
   },
   {
     id: "mazinho-oliver",
-    number: "04",
+    number: "07",
     name: "Mazinho Oliver",
     category: "Photography Portfolio",
     description:
       "Portfólio fotográfico com galerias por categoria, visualização de imagens, serviços e integração com WhatsApp.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
-    image: "/projects/mazinho-oliver/home.png",
+    image: "/projects/mazinho-oliver/home.webp",
     website: "https://mazinho-oliver-fotografia.pages.dev/",
     gallery: [
-      { file: "home.png", title: "Página inicial" },
-      { file: "sobre.png", title: "Apresentação do fotógrafo" },
-      { file: "galeria.png", title: "Galeria de projetos" },
-      { file: "categorias.png", title: "Categorias fotográficas" },
+      { file: "home.webp", title: "Página inicial" },
+      { file: "sobre.webp", title: "Apresentação do fotógrafo" },
+      { file: "galeria.webp", title: "Galeria de projetos" },
+      { file: "categorias.webp", title: "Categorias fotográficas" },
       { file: "servicos.png", title: "Serviços e pacotes" },
       { file: "servicos-extras.png", title: "Serviços adicionais" },
       { file: "contato.png", title: "Contato e orçamento" },
