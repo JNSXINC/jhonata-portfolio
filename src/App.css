@@ -2328,3 +2328,32 @@ img {
     height: 23px;
   }
 }
+
+
+/* PORTFOLIO-0009 - Responsive hero identity */
+
+.hero-content {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.hero .hero-content h1 {
+  max-width: 100%;
+  font-size: clamp(28px, 10cqw, 72px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  white-space: normal;
+  overflow-wrap: normal;
+  text-align: center;
+}
+
+.hero .hero-content h1 span {
+  display: inline-block;
+}
+
+@media (max-width: 480px) {
+  .hero .hero-content h1 {
+    font-size: clamp(28px, 10.5cqw, 46px);
+    letter-spacing: -0.025em;
+  }
+}

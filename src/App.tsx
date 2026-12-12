@@ -273,7 +273,7 @@ export default function App() {
       <header className="site-header">
         <a className="brand" href="#home">
           <span className="brand-symbol">鳥居</span>
-          JHONATA<span>.DEV</span>
+          JHONATA<span> AZEVEDO</span>
         </a>
 
         <button
@@ -332,7 +332,7 @@ export default function App() {
           <p className="eyebrow">FULL STACK DEVELOPER &bull; AI &amp; AUTOMATION</p>
 
           <h1>
-            JHONATA<span>.DEV</span>
+            JHONATA<span> AZEVEDO</span>
           </h1>
 
           <p className="hero-description">{t.heroDescription}</p>
@@ -601,7 +601,7 @@ export default function App() {
       />
 
       <footer>
-        <span>JHONATA.DEV</span>
+        <span>JHONATA AZEVEDO</span>
         <p>{t.footer}</p>
         <a href="#home">{t.backTop} ↑</a>
       </footer>
